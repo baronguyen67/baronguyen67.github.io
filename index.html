@@ -280,6 +280,38 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
 .c-list dt,.foot{color:#dfbfc5}
 .foot a:hover{color:var(--film-soft)}
 </style>
+<style id="cinema-layout-fixes">
+/* Fix: decorative divider must not consume a grid cell in Education. */
+#education>.edu-wrap::before{grid-column:1/-1;grid-row:1;margin-bottom:0}
+#education>.edu-wrap{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:clamp(26px,4.4vw,74px);row-gap:clamp(24px,3vw,42px)}
+#education .edu-main{grid-column:1;grid-row:2;min-width:0}
+#education .cred{grid-column:2;grid-row:2;min-width:0;align-self:start}
+#education .mega{font-size:clamp(44px,5.8vw,100px);line-height:.94}
+#education .mega .ln{overflow:visible}
+#education .tl-i>div:last-child{min-width:0}
+#education .tl h3{font-size:clamp(24px,2.6vw,43px);overflow-wrap:normal;hyphens:auto}
+#education .tl-s,#education .tl .mute{overflow-wrap:anywhere}
+@media(max-width:900px){
+ #education>.edu-wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+ #education .edu-main{grid-column:1;grid-row:2}
+ #education .cred{grid-column:1;grid-row:3;position:static;margin:0}
+ #education .mega{font-size:clamp(41px,8.8vw,76px)}
+ #education .tl h3{font-size:clamp(24px,5vw,39px)}
+}
+/* Original photo clipped at display time: no altered face or rectangular background. */
+.hero-cinema .cinema-stage{padding:0 0 22px;min-height:0}
+.hero-cinema .cinema-tilt{width:min(100%,calc(clamp(320px,65svh,650px)*.6067));aspect-ratio:290/478;filter:drop-shadow(0 18px 22px rgba(0,0,0,.52)) drop-shadow(4px 0 16px rgba(247,74,57,.27));}
+.hero-card.hero-cinema .cinema-tilt .cinema-cutout{display:block;width:100%;height:100%;aspect-ratio:290/478;mask:none!important;-webkit-mask:none!important;overflow:visible;filter:saturate(.93) contrast(1.06) brightness(.98)}
+.hero-card.hero-cinema:hover .cinema-tilt .cinema-cutout{filter:saturate(1.08) contrast(1.05) brightness(1.02)}
+.hero-cinema .cinema-halo{width:128%;height:106%;background:radial-gradient(ellipse at 52% 45%,rgba(255,87,57,.30),rgba(149,27,68,.17) 48%,transparent 72%);filter:blur(19px)}
+.hero-cinema .cinema-reflection{width:100%;height:100%;opacity:.24;mix-blend-mode:screen;mask:none}
+.hero-cinema .cinema-photo-note{bottom:0}
+.hero-cinema .cinema-cta{color:#241017}
+@media(max-width:767px){
+ .hero-cinema .cinema-stage{padding-bottom:25px}
+ .hero-cinema .cinema-tilt{width:min(86%,290px);filter:drop-shadow(0 16px 20px rgba(0,0,0,.48)) drop-shadow(3px 0 13px rgba(247,74,57,.23))}
+}
+</style>
 </head>
 
 <body>
@@ -354,8 +386,21 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
       <div class="hero-stage cinema-stage" aria-label="Graduation photograph">
         <div class="cinema-halo" aria-hidden="true"></div>
         <div class="hero-tilt cinema-tilt" id="heroTilt">
-          <img class="hero-img" src="images/hero-graduation.webp" width="480" height="640" fetchpriority="high" decoding="async" alt="Nguyen Van Bao in graduation attire holding flowers">
-          <span class="cinema-reflection" aria-hidden="true"></span>
+          <svg class="hero-img cinema-cutout" viewBox="130 132 290 478" role="img" aria-label="Nguyen Van Bao in graduation attire holding flowers" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="graduation-subject" clipPathUnits="userSpaceOnUse">
+                <path d="M237 177 Q231 164 239 153 L245 148 253 147 260 143 267 144 270 141 278 149 284 155 290 167 291 175 295 180 295 188 291 194 288 202 282 209 285 210 302 220 316 231 325 246 332 260 337 278 341 303 342 329 340 343 347 347 352 352 354 361 350 369 344 373 338 373 332 369 327 363 326 354 325 350 324 373 318 383 307 381 300 380 298 398 294 420 287 442 282 462 278 486 274 497 267 501 264 520 260 541 253 556 246 568 239 573 234 573 230 582 223 591 214 597 204 601 198 600 195 597 196 591 201 581 207 574 212 565 209 554 210 545 217 532 218 528 207 524 199 517 190 510 184 499 180 490 168 481 172 459 177 434 183 411 191 380 197 352 201 320 185 317 174 313 165 308 160 306 156 303 157 298 160 292 169 287 179 285 187 271 198 253 206 238 213 220 217 207 225 204 237 202 249 203 245 195 241 190 Z"/>
+                <path d="M157 304 L161 302 160 309 155 320 153 333 151 333 153 319 Z M163 306 L166 307 168 323 167 334 165 334 165 322 Z M143 317 L151 321 160 326 171 329 179 333 178 360 175 380 170 403 166 424 159 419 148 407 142 391 140 365 139 342 140 325 Z"/>
+                <path d="M334 370 L337 370 328 384 323 402 319 418 316 418 319 401 324 383 Z M343 371 L346 371 350 380 354 396 356 414 353 414 351 397 347 382 Z M300 398 L312 400 323 405 334 406 342 410 352 411 363 415 375 416 379 427 381 446 377 463 374 486 368 511 363 535 359 560 349 568 335 565 323 553 313 534 303 513 294 489 284 465 278 442 284 431 288 414 Z"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#graduation-subject)">
+              <image href="images/hero-graduation.webp" x="0" y="0" width="480" height="640"/>
+              <foreignObject x="130" y="132" width="290" height="478" aria-hidden="true">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="cinema-reflection"></div>
+              </foreignObject>
+            </g>
+          </svg>
         </div>
         <span class="cinema-photo-note">FIG. 01 <i></i> CLASS OF 2026</span>
       </div>
