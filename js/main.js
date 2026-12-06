@@ -88,28 +88,36 @@
     }, { threshold: 0.10, rootMargin: '0px 0px -3% 0px' });
     countEls.forEach(function (el) { countIO.observe(el); });
 
-    // Smaller text groups animate independently as they enter the viewport.
-    // Never target photo transforms, navigation, marquee, or carousel controls.
-    var detailEls = $('.case-title, .case-head, .stats > div > dt, .case-cols h4, .case-cols p, .case--next .next-p, .flow li, .xp-txt h3, .xp-txt > p:not(.rv), .sk h3, .sk li, .tl-i h3, .tl-i .tl-d, .tl-i .tl-s, .tl-i .mute, .cred-h, .cred-sub, .cred-card-k, .cred-card-note, .cred-card-link, .cred-card-v:not([data-count])');
-    var barEls = $('.bars');
-    var detailIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('scroll-in');
-        detailIO.unobserve(en.target);
+    try {
+      // Smaller text groups animate independently as they enter the viewport.
+      // Never target photo transforms, navigation, marquee, or carousel controls.
+      var detailEls = Array.from(document.querySelectorAll('.case-title, .case-head, .stats > div > dt, .case-cols h4, .case-cols p, .case--next .next-p, .flow li, .xp-txt h3, .xp-txt > p:not(.rv), .sk h3, .sk li, .tl-i h3, .tl-i .tl-d, .tl-i .tl-s, .tl-i .mute, .cred-h, .cred-sub, .cred-card-k, .cred-card-note, .cred-card-link, .cred-card-v:not([data-count])'));
+      var barEls = Array.from(document.querySelectorAll('.bars'));
+      var detailIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('scroll-in');
+          detailIO.unobserve(en.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+      detailEls.forEach(function (el) {
+        // Leave already visible content in place on restored scroll positions.
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * .96) return;
+        el.classList.add('scroll-detail');
+        var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+        el.style.setProperty('--scroll-delay', Math.min(Math.max(i, 0), 3) * 55 + 'ms');
+        detailIO.observe(el);
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
-    detailEls.forEach(function (el) {
-      // Leave already visible content in place on restored scroll positions.
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * .96) return;
-      el.classList.add('scroll-detail');
-      var i = Array.prototype.indexOf.call(el.parentElement.children, el);
-      el.style.setProperty('--scroll-delay', Math.min(Math.max(i, 0), 3) * 55 + 'ms');
-      detailIO.observe(el);
-    });
-    barEls.forEach(function (el) { detailIO.observe(el); });
-    document.documentElement.classList.add('scroll-motion');
+      barEls.forEach(function (el) { detailIO.observe(el); });
+      document.documentElement.classList.add('scroll-motion');
+
+    } catch (motionError) {
+      // Optional text motion must never interrupt image reveal or gallery initialization.
+      document.documentElement.classList.remove('scroll-motion');
+      document.querySelectorAll('.scroll-detail').forEach(function (el) { el.classList.add('scroll-in'); });
+      console.warn('Optional scroll motion skipped:', motionError);
+    }
 
     // A fully clipped element has no visible area, so observe its parent and reveal the children in sequence.
     var groups = new Map();
