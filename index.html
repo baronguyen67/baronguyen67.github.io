@@ -242,7 +242,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
  position:absolute;left:50%;bottom:0;width:clamp(440px,53vw,1050px);aspect-ratio:530/343;
  translate:-61% 0;transform:rotateX(var(--rx)) rotateY(var(--ry));
  transform-origin:60% 90%;transform-style:preserve-3d;transition:transform .45s var(--ease);
- pointer-events:auto;filter:drop-shadow(1px -1px 1px rgba(239,33,60,.75)) drop-shadow(7px -3px 17px rgba(233,24,62,.37)) drop-shadow(-5px 0 14px rgba(165,19,101,.28));
+ pointer-events:auto;filter:drop-shadow(3px -2px 5px rgba(235,49,65,.20)) drop-shadow(14px -6px 26px rgba(210,20,55,.27)) drop-shadow(-10px 2px 24px rgba(155,20,110,.18));
 }
 .hero-reference .reference-tilt .portrait-cutout,.hero-reference:hover .reference-tilt .portrait-cutout{
  position:static;inset:auto;display:block;width:100%;height:100%;margin:0;border-radius:0;aspect-ratio:530/343;
@@ -286,6 +286,14 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
  .nav{left:5%;right:5%;top:14px}
 }
 @media(prefers-reduced-motion:reduce){.hero-reference *{animation:none!important;transition:none!important}.hero-reference .reference-tilt,.hero-reference .ln-i{transform:none!important}}
+</style>
+<style id="portrait-natural-edge">
+/* Preserve source RGB; only silhouette and surrounding light are adjusted. */
+.hero-reference .reference-stage::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 50% 48%,rgba(170,21,54,.17),transparent 42%);
+}
+.hero-reference .reference-tilt .portrait-cutout{shape-rendering:auto}
 </style>
 </head>
 
@@ -349,7 +357,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
         <svg class="hero-img cinema-cutout portrait-cutout" viewBox="110 17 530 343" role="img" aria-label="Portrait of Nguyen Van Bao wearing glasses and a black leather jacket" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <clipPath id="portrait-solid-clip" clipPathUnits="userSpaceOnUse">
-                <path clip-rule="evenodd" fill-rule="evenodd" d="M118 360 C132 332 146 307 163 287 C180 272 204 261 223 251 C236 237 248 221 267 210 C281 200 291 192 308 191 L330 194 C321 191 317 182 316 173 C314 164 316 151 320 143 Q325 135 333 143 C332 131 335 117 338 104 Q342 84 354 66 Q364 55 379 49 Q392 40 408 36 Q425 31 442 32 Q457 31 475 39 Q491 43 504 57 Q516 70 521 84 Q526 100 522 116 Q520 139 504 162 L509 165 L509 173 L504 176 Q512 177 518 186 C531 199 545 213 559 229 C574 245 584 260 588 271 L598 270 Q604 271 607 278 L624 332 Q633 332 640 338 L640 360 Z M458 260 Q461 254 462 250 Q464 247 466 251 L470 260 Q472 265 476 269 L479 274 Q474 272 469 269 Q463 267 458 264 Z M486 261 Q490 263 497 266 Q507 270 515 268 Q528 269 536 275 Q541 280 539 284 Q534 286 528 290 Q520 293 510 290 Q499 285 493 281 L491 276 Q488 270 486 261 Z"/>
+                <path clip-rule="evenodd" fill-rule="evenodd" d="M118 360 C132 332 146 307 163 287 C180 272 204 261 223 251 C236 237 248 221 267 210 C281 200 291 192 308 191 L330 194 C321 191 317 182 316 173 C314 164 316 151 320 143 Q325 135 333 143 L334 139.5 334 128 335 124 335 116 336 112.5 337.5 111.5 337.5 102 339 98 341 95.5 341 88 339.5 87.5 340 85 339 83 341 79.5 341 77 348 69 345 67 345 66 350 61 353 60 356 57 357 55 356 53.5 359.5 52 363 51 364.5 48 367.5 48 375.5 42 380 42 381 41 387 41 389 39 404.5 38.5 406 37 412.5 36 416.5 36 419.5 33 422.5 33 424.5 31 428.5 31 430 30 447 30 449 32 453 31.5 459.5 32 462.5 31 464 30 469.5 30 471.5 31 471.5 33 475.5 35.5 476 38 481 38 484.5 40 487 40 488.5 43 491.5 45 492.5 47.5 495 48.5 497 48.5 500 50.5 503 50.5 504 51.5 502 53.5 504.5 56 507.5 57 508 58.5 507 60 508.5 64 508 65.5 516 70 517 70 515 70.5 514 72 519 78 518.5 85.5 522.5 90.5 522.5 92 520.5 94 520.5 96 522.5 98 521.5 100 521.5 108 521 108.5 521 131 514 138 514 144.5 512.5 146 512 149.5 510.5 151 510.5 153 506.5 158.5 506.5 159.5 504 162 L509 165 L509 173 L504 176 Q512 177 518 186 C531 199 545 213 559 229 C574 245 584 260 588 271 L598 270 Q604 271 607 278 L624 332 Q633 332 640 338 L640 360 Z M458 260 Q461 254 462 250 Q464 247 466 251 L470 260 Q472 265 476 269 L479 274 Q474 272 469 269 Q463 267 458 264 Z M486 261 Q490 263 497 266 Q507 270 515 268 Q528 269 536 275 Q541 280 539 284 Q534 286 528 290 Q520 293 510 290 Q499 285 493 281 L491 276 Q488 270 486 261 Z"/>
               </clipPath>
             </defs>
             <g clip-path="url(#portrait-solid-clip)">
