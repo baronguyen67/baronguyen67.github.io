@@ -335,6 +335,16 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
 @media(max-width:767px){#about .about-portrait figcaption{font-size:9px;letter-spacing:.07em}#about .about-grid--portrait .mod{min-height:140px}}
 @media(prefers-reduced-motion:reduce){#about .about-portrait-art img{transition:none;translate:none!important}}
 </style>
+<style id="baro-visual-scroll">
+/* Scroll-linked artwork only. Existing photo filters and carousel transforms are untouched. */
+@media(prefers-reduced-motion:no-preference){
+  #about .about-portrait-art img{transform:translate3d(0,var(--art-drift,0px),0);transform-origin:bottom center}
+  #about .about-portrait-rays{transform:rotate(var(--ray-drift,0deg)) scale(var(--ray-scale,1));transform-origin:56% 67%}
+}
+@media(prefers-reduced-motion:reduce){
+  #about .about-portrait-art img,#about .about-portrait-rays{transform:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -985,6 +995,96 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     if(overlay)overlay.remove();
     console.warn('Pointer light trail unavailable:',error);
   }
+})();
+</script>
+<script id="baro-visual-scroll-script">
+(function(){
+  'use strict';
+  // Progressive enhancement: nothing is hidden if this optional module fails.
+  if(!window.IntersectionObserver||!window.requestAnimationFrame||!window.matchMedia)return;
+  var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var compact=window.matchMedia('(max-width:900px)');
+  var art=document.querySelector('#about .about-portrait-art');
+  var observer=null,artObserver=null,frame=0,artVisible=false,enabled=false;
+  var seen=new WeakSet(),animations=new Set();
+  function clearArt(){
+    if(!art)return;
+    art.style.removeProperty('--art-drift');
+    art.style.removeProperty('--ray-drift');
+    art.style.removeProperty('--ray-scale');
+  }
+  function update(){
+    frame=0;
+    if(!enabled||!artVisible||!art||document.hidden)return;
+    var rect=art.getBoundingClientRect(),vh=window.innerHeight;
+    var p=Math.max(-1,Math.min(1,(vh*.5-rect.top-rect.height*.5)/(vh*.5+rect.height*.5)));
+    var amount=compact.matches?6:14;
+    art.style.setProperty('--art-drift',(-amount*(1-p)/2).toFixed(2)+'px');
+    art.style.setProperty('--ray-drift',(p*(compact.matches?4:9)).toFixed(2)+'deg');
+    art.style.setProperty('--ray-scale',(1+.035*(p+1)).toFixed(3));
+  }
+  function schedule(){
+    if(enabled&&artVisible&&!document.hidden&&!frame)frame=requestAnimationFrame(update);
+  }
+  function stop(){
+    enabled=false;artVisible=false;
+    if(observer)observer.disconnect();
+    if(artObserver)artObserver.disconnect();
+    observer=artObserver=null;
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    animations.forEach(function(a){a.cancel();});
+    animations.clear();
+    clearArt();
+  }
+  function enter(el){
+    if(seen.has(el)||!enabled)return;
+    seen.add(el);
+    if(typeof el.animate!=='function')return;
+    var small=compact.matches;
+    var gallery=el.id==='collage';
+    var portrait=el.classList.contains('about-portrait-art');
+    var logo=el.classList.contains('logo-box');
+    var distance=small?10:22;
+    // Animate the outside container, not the individual 3D carousel cards or photo transforms.
+    var from=gallery?{translate:'0 '+distance+'px'}:
+      {translate:'0 '+(logo?8:distance)+'px',opacity:portrait?.80:.86};
+    var to=gallery?{translate:'0 0px'}:{translate:'0 0px',opacity:1};
+    try{
+      var a=el.animate([from,to],{duration:small?530:760,easing:'cubic-bezier(.19,1,.22,1)',fill:'none'});
+      animations.add(a);
+      a.onfinish=a.oncancel=function(){animations.delete(a);};
+    }catch(e){/* All content remains visible. */}
+  }
+  function init(){
+    stop();
+    if(motion.matches)return;
+    try{
+      enabled=true;
+      var targets=document.querySelectorAll('#about .about-portrait-art, #experience .xp-vis--collage, #experience .xp-vis--single, #experience .xp-vis--type, #education .logo-box, #playground .turntable-toolbar, #playground #collage');
+      observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!enabled||!entry.isIntersecting)return;
+          enter(entry.target);
+          if(observer)observer.unobserve(entry.target);
+        });
+      },{threshold:0.01,rootMargin:'0px 0px -5% 0px'});
+      targets.forEach(function(el){if(!seen.has(el))observer.observe(el);});
+      if(art){
+        artObserver=new IntersectionObserver(function(entries){
+          artVisible=enabled&&entries[0].isIntersecting;
+          if(artVisible)schedule();
+        },{threshold:0,rootMargin:'8% 0px'});
+        artObserver.observe(art);
+      }
+    }catch(e){stop();console.warn('Optional visual scroll motion skipped:',e);}
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule);
+  document.addEventListener('visibilitychange',schedule);
+  if(motion.addEventListener)motion.addEventListener('change',init);
+  else if(motion.addListener)motion.addListener(init);
+  init();
 })();
 </script>
 </body>
