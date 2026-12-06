@@ -390,6 +390,92 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
  .hero-cinema .cinema-copy{max-width:350px}
 }
 </style>
+<style id="hero-final-editorial">
+/* Reference-led hero: equal side columns, face anchored at center, one primary CTA. */
+.hero-card.hero-cinema{
+ --hero-inset:clamp(26px,3.5vw,64px);
+ padding:clamp(82px,10vh,112px) var(--hero-inset) 20px;
+ gap:0;grid-template-rows:auto minmax(0,1fr) auto;
+ min-height:max(680px,calc(100svh - var(--gut)*1.6 - 12px));
+}
+.hero-card.hero-cinema .hero-top{padding-bottom:8px;align-items:center}
+.hero-cinema .chips .chip{font-size:11px;color:#f9e8e1;padding:7px 12px}
+.hero-cinema .cinema-edition{font-size:10px;color:#dfbdb9}
+.hero-cinema .cinema-main{
+ grid-template-columns:minmax(0,1fr) minmax(0,1.38fr) minmax(0,1fr);
+ gap:clamp(20px,2.4vw,42px);align-items:center;
+ min-height:clamp(430px,60svh,680px);
+}
+.hero-card.hero-cinema .hero-bottom,.hero-cinema .cinema-statement{
+ align-self:center;justify-self:stretch;min-width:0;max-width:none;
+ display:flex;flex-direction:column;align-items:flex-start;
+ justify-content:flex-start;min-height:clamp(224px,17vw,285px);
+ position:relative;z-index:3;
+}
+.hero-cinema .cinema-kicker{font-size:10px;line-height:1.4;letter-spacing:.15em;margin:0 0 20px}
+.hero-card.hero-cinema .hero-title{font-size:clamp(48px,5.9vw,110px);line-height:.91;letter-spacing:-.07em;}
+.hero-cinema .cinema-name-note{margin-top:22px;font-size:10px;letter-spacing:.07em;color:#e4c7c2;gap:10px;flex-wrap:wrap;white-space:normal}
+.hero-cinema .cinema-name-note span{font-size:18px;color:#fff1e9}
+.hero-cinema .cinema-headline{font-size:clamp(25px,2.45vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.08;max-width:100%;text-wrap:balance}
+.hero-cinema .cinema-market{display:block;margin-top:9px;font-family:var(--serif);font-weight:400;font-size:1.05em;font-style:italic;letter-spacing:0;color:#ffb19a;line-height:1.04}
+.hero-cinema .cinema-copy{font-size:clamp(13px,1.05vw,17px);line-height:1.5;margin-top:16px;max-width:29ch;text-wrap:pretty;color:#e2c9c7}
+.hero-cinema .cinema-cta{padding:0 0 4px;border-radius:0;border-bottom:1px solid #ff9e85;background:transparent;color:#ffb19a!important;margin-top:16px;font-size:13px;gap:9px;white-space:nowrap}
+.hero-cinema .cinema-cta:hover{background:transparent;color:#fff!important;border-color:#fff}
+.hero-cinema .cinema-stage{height:100%;min-height:0;padding:0;position:relative;display:block;align-self:stretch;overflow:visible;z-index:1;}
+.hero-cinema .cinema-halo{position:absolute;inset:1% -16% -2%;width:auto;height:auto;filter:blur(15px);background:radial-gradient(ellipse at 52% 43%,rgba(247,93,65,.36),rgba(154,30,72,.17) 48%,transparent 73%);}
+.hero-cinema .cinema-tilt{
+ position:absolute;left:50%;bottom:0;translate:-60% 0;
+ width:min(127%,calc(clamp(430px,64svh,720px)*1.545));max-width:none;aspect-ratio:530/343;
+ filter:drop-shadow(0 0 1.3px rgba(255,150,121,.68)) drop-shadow(0 0 19px rgba(255,92,68,.35));
+}
+.hero-card.hero-cinema .cinema-tilt .portrait-cutout,.hero-card.hero-cinema:hover .cinema-tilt .portrait-cutout{
+ opacity:1!important;filter:none!important;mask-mode:alpha!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%)!important;
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%)!important;
+}
+.hero-cinema .cinema-footer{
+ z-index:4;margin-top:-1px;gap:clamp(12px,2vw,30px);padding:17px 18px;
+ background:linear-gradient(90deg,rgba(26,12,25,.94),rgba(36,14,20,.93));
+ border:1px solid rgba(255,176,152,.18);border-radius:14px;
+}
+.hero-cinema .cinema-footer strong{font-size:clamp(12px,1.05vw,17px)}
+.hero-cinema .cinema-down span{font-size:9px}
+@media(min-width:901px){
+ .nav{left:calc(var(--gut) + clamp(26px,3.5vw,64px));right:calc(var(--gut) + clamp(26px,3.5vw,64px));}
+}
+@media(min-width:901px) and (max-width:1150px){
+ .hero-card.hero-cinema{--hero-inset:26px;min-height:630px}
+ .nav{left:calc(var(--gut) + 26px);right:calc(var(--gut) + 26px)}
+ .hero-cinema .cinema-main{gap:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);min-height:420px}
+ .hero-card.hero-cinema .hero-title{font-size:clamp(43px,5.3vw,66px)}
+ .hero-cinema .cinema-headline{font-size:clamp(23px,2.4vw,32px)}
+ .hero-cinema .cinema-name-note{font-size:9px}
+ .hero-cinema .cinema-copy{font-size:13px}
+ .hero-cinema .cinema-down span{display:none}
+}
+@media(max-width:900px){
+ .hero-card.hero-cinema{display:flex;flex-direction:column;gap:20px;min-height:0;padding:80px clamp(18px,4vw,32px) 22px}
+ .hero-card.hero-cinema .hero-top{margin:0;padding:0;min-height:0;order:0}
+ .hero-cinema .chips .chip{font-size:10px;padding:6px 9px}
+ .hero-cinema .cinema-main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-height:0}
+ .hero-card.hero-cinema .hero-bottom,.hero-cinema .cinema-statement{min-height:0;max-width:100%;width:100%;align-self:start}
+ .hero-card.hero-cinema .hero-bottom{order:0;margin:0}
+ .hero-card.hero-cinema .hero-title{font-size:clamp(49px,12vw,96px)}
+ .hero-cinema .cinema-kicker{margin-bottom:11px}
+ .hero-cinema .cinema-name-note{margin-top:13px}
+ .hero-cinema .cinema-stage{order:1;height:auto;min-height:0;display:grid;place-items:center;padding:0;aspect-ratio:1.48;}
+ .hero-cinema .cinema-tilt{position:relative;left:auto;bottom:auto;translate:none;width:min(100%,650px);transform:none!important;align-self:end;}
+ .hero-cinema .cinema-statement{order:2;}
+ .hero-cinema .cinema-headline{font-size:clamp(26px,6.3vw,39px)}
+ .hero-cinema .cinema-headline br{display:none}
+ .hero-cinema .cinema-market{font-size:1em;margin-top:5px}
+ .hero-cinema .cinema-copy{font-size:14px;max-width:37ch;margin-top:10px}
+ .hero-cinema .cinema-cta{margin-top:12px}
+ .hero-cinema .cinema-footer{grid-template-columns:1fr 1fr;padding:13px;gap:14px;margin-top:2px}
+ .hero-cinema .cinema-down span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hero-cinema .cinema-tilt{transform:none!important}}
+</style>
 </head>
 
 <body>
@@ -445,11 +531,9 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     <div class="hero-top">
       <ul class="chips" aria-label="At a glance">
         <li class="chip chip--status"><span class="live" aria-hidden="true"></span>Currently in Taipei <span class="clock" id="clock" aria-hidden="true"></span></li>
-        <li class="chip"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Taipei, Taiwan</li>
-        <li class="chip">MBA @ NTUT</li>
         <li class="chip">Vietnamese · <span lang="zh-Hant">中文</span> · English</li>
       </ul>
-      <span class="cinema-edition">PERSONAL PORTFOLIO <i></i> 2026</span>
+      <span class="cinema-edition">PORTFOLIO <i></i> 2026</span>
     </div>
     <div class="cinema-main">
       <div class="hero-bottom cinema-name">
@@ -459,7 +543,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
           <span class="ln"><span class="ln-i">Van Bao<span class="cinema-period">.</span></span></span>
           <span class="sr"> — Baro, 阮文寶</span>
         </h1>
-        <p class="cinema-name-note"><span lang="zh-Hant">阮文寶</span><i></i> MBA CANDIDATE</p>
+        <p class="cinema-name-note"><span lang="zh-Hant">阮文寶</span><i></i> MBA CANDIDATE · NTUT</p>
       </div>
       <div class="hero-stage cinema-stage" aria-label="Personal portrait">
         <div class="cinema-halo" aria-hidden="true"></div>
@@ -475,12 +559,11 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
             </g>
           </svg>
         </div>
-        <span class="cinema-photo-note">FIG. 01 <i></i> BARO</span>
       </div>
       <div class="cinema-statement">
-        <span class="cinema-cross" aria-hidden="true">✳</span>
-        <p class="cinema-headline">Business meets<br>culture meets<br><em>data.</em></p>
-        <p class="cinema-copy">From Vietnam to Taiwan. Connecting people, ideas and business through curiosity and data.</p>
+        <p class="cinema-kicker"><span></span> CAREER FOCUS</p>
+        <p class="cinema-headline">B2B Business<br>Development<span class="cinema-market">Vietnam — Taiwan</span></p>
+        <p class="cinema-copy">Connecting markets through business research, multilingual communication and data-driven insights.</p>
         <a class="cinema-cta" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
       </div>
     </div>
