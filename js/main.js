@@ -28,6 +28,7 @@
   /* ---------- count-up ---------- */
   var countEls = $$('[data-count]');
   var parsed = new WeakMap();
+  var counted = new WeakSet();
   function parse(el) {
     if (parsed.has(el)) return parsed.get(el);
     var t = el.textContent.trim();
@@ -49,10 +50,12 @@
   function finishCount(el) { var o = parse(el); if (o) el.textContent = o.final; }
   function runCount(el) {
     var o = parse(el);
-    if (!o || reduce) return;
-    var start = null, dur = 1100;
+    if (!o || reduce || counted.has(el)) return;
+    counted.add(el);
+    var start = null, dur = 1350;
     el.setAttribute('aria-label', o.final);
     function step(ts) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finishCount(el); return; }
       if (start === null) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var e = 1 - Math.pow(1 - p, 3);
@@ -70,11 +73,44 @@
         if (!en.isIntersecting) return;
         var el = en.target;
         el.classList.add('in');
-        $$('[data-count]', el).forEach(runCount);
         io.unobserve(el);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
+    // Observe individual figures rather than their potentially tall parent card.
+    countEls.forEach(parse);
+    var countIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        runCount(en.target);
+        countIO.unobserve(en.target);
+      });
+    }, { threshold: 0.10, rootMargin: '0px 0px -3% 0px' });
+    countEls.forEach(function (el) { countIO.observe(el); });
+
+    // Smaller text groups animate independently as they enter the viewport.
+    // Never target photo transforms, navigation, marquee, or carousel controls.
+    var detailEls = $('.case-title, .case-head, .stats > div > dt, .case-cols h4, .case-cols p, .case--next .next-p, .flow li, .xp-txt h3, .xp-txt > p:not(.rv), .sk h3, .sk li, .tl-i h3, .tl-i .tl-d, .tl-i .tl-s, .tl-i .mute, .cred-h, .cred-sub, .cred-card-k, .cred-card-note, .cred-card-link, .cred-card-v:not([data-count])');
+    var barEls = $('.bars');
+    var detailIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('scroll-in');
+        detailIO.unobserve(en.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    detailEls.forEach(function (el) {
+      // Leave already visible content in place on restored scroll positions.
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * .96) return;
+      el.classList.add('scroll-detail');
+      var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.setProperty('--scroll-delay', Math.min(Math.max(i, 0), 3) * 55 + 'ms');
+      detailIO.observe(el);
+    });
+    barEls.forEach(function (el) { detailIO.observe(el); });
+    document.documentElement.classList.add('scroll-motion');
+
     // A fully clipped element has no visible area, so observe its parent and reveal the children in sequence.
     var groups = new Map();
     clipEls.forEach(function (c) {

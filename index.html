@@ -295,6 +295,28 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
 }
 .hero-reference .reference-tilt .portrait-cutout{shape-rendering:auto}
 </style>
+<style id="cinematic-scroll-motion">
+/* Progressive enhancements: existing content, typography and interaction stay intact. */
+@media(prefers-reduced-motion:no-preference){
+ .js.scroll-motion .rv{transition-duration:.82s;transition-timing-function:cubic-bezier(.19,1,.22,1)}
+ .js.scroll-motion .mega .ln-i{transition-duration:.88s;transition-timing-function:cubic-bezier(.19,1,.22,1)}
+ .js.scroll-motion .mega .ln:nth-child(2) .ln-i{transition-delay:.10s}
+ .js.scroll-motion .mega .ln:nth-child(3) .ln-i{transition-delay:.20s}
+ .js.scroll-motion .scroll-detail{opacity:0;translate:0 15px;transition:opacity .65s cubic-bezier(.19,1,.22,1),translate .75s cubic-bezier(.19,1,.22,1);transition-delay:var(--scroll-delay,0ms)}
+ .js.scroll-motion .scroll-detail.scroll-in,.js.scroll-motion .scroll-detail:focus-within{opacity:1;translate:none}
+ .js.scroll-motion .mod:nth-child(2),.js.scroll-motion .sk:nth-child(2){transition-delay:70ms}
+ .js.scroll-motion .mod:nth-child(3),.js.scroll-motion .sk:nth-child(3){transition-delay:140ms}
+ .js.scroll-motion .mod:nth-child(4),.js.scroll-motion .sk:nth-child(4){transition-delay:210ms}
+ .js.scroll-motion .bars .bar i::after{transform:scaleX(0);transition:transform 1.25s cubic-bezier(.19,1,.22,1)}
+ .js.scroll-motion .bars.scroll-in .bar i::after{transform:scaleX(1)}
+ .js.scroll-motion .bars.scroll-in .bar:nth-child(2) i::after{transition-delay:110ms}
+ .js.scroll-motion [data-count]{font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){
+ .js .scroll-detail{opacity:1!important;translate:none!important;transition:none!important}
+ .js.scroll-motion .bars .bar i::after{transform:none!important;transition:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -471,8 +493,8 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
           <h4>Insight</h4>
           <p>Repeat customers were only <b>13.2%</b> of buyers but generated <b>28.7%</b> of revenue.</p>
           <div class="bars" role="img" aria-label="Repeat customers: 13.2 percent of buyers, 28.7 percent of revenue">
-            <div class="bar"><span>Share of buyers</span><i style="--w:13.2%"></i><b>13.2%</b></div>
-            <div class="bar bar--hi"><span>Share of revenue</span><i style="--w:28.7%"></i><b>28.7%</b></div>
+            <div class="bar"><span>Share of buyers</span><i style="--w:13.2%"></i><b data-count>13.2%</b></div>
+            <div class="bar bar--hi"><span>Share of revenue</span><i style="--w:28.7%"></i><b data-count>28.7%</b></div>
           </div>
         </section>
       </div>
@@ -510,7 +532,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
           <h4>Insight</h4>
           <p>Built a percentile-based RFM framework. It identified <b>3,065 Champions</b>, and Corporate customers generated <b>58.93%</b> of sales.</p>
           <div class="bars" role="img" aria-label="Corporate customers generated 58.93 percent of sales">
-            <div class="bar bar--hi"><span>Corporate share of sales</span><i style="--w:58.93%"></i><b>58.93%</b></div>
+            <div class="bar bar--hi"><span>Corporate share of sales</span><i style="--w:58.93%"></i><b data-count>58.93%</b></div>
           </div>
         </section>
       </div>
@@ -549,7 +571,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     <!-- 01 -->
     <article class="xp rv">
       <div class="xp-vis xp-vis--type" aria-hidden="true">
-        <span class="xp-big">20<i>+</i></span>
+        <span class="xp-big"><span data-count>20</span><i>+</i></span>
         <span class="xp-cap">Qualified leads<br>in the first two months</span>
       </div>
       <div class="xp-txt">
@@ -595,7 +617,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     <article class="xp rv">
       <div class="xp-vis xp-vis--single">
         <figure class="ph ph--wide par-wrap clip"><img data-par src="images/teaching-assistant.jpg" alt="Baro supporting a lecture as teaching and event assistant" loading="lazy" decoding="async"><figcaption>Teaching &amp; Program Support</figcaption></figure>
-        <div class="stamp" aria-hidden="true"><b>30+</b><span>academic events</span></div>
+        <div class="stamp" aria-hidden="true"><b data-count>30+</b><span>academic events</span></div>
       </div>
       <div class="xp-txt">
         <p class="xp-n">03</p>
@@ -705,7 +727,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
       <div class="cred-grid">
         <article class="cred-card cred-card--solid">
           <span class="cred-card-k">TOEIC</span>
-          <strong class="cred-card-v">825</strong>
+          <strong class="cred-card-v" data-count>825</strong>
           <span class="cred-card-note">English proficiency</span>
         </article>
         <article class="cred-card cred-card--outline">
@@ -822,7 +844,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
   <p id="certCap"></p>
 </dialog>
 
-<script src="js/main.js?v=20261024-turntable-mobile-v16" defer></script>
+<script src="js/main.js?v=20261206-scroll-motion-v1" defer></script>
 <script>
 (function(){
   const stage=document.querySelector('#heroImmersive .hero-stage');
