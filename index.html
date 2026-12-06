@@ -14,7 +14,7 @@
 <meta property="og:title" content="Nguyen Van Bao (Baro) · Portfolio">
 <meta property="og:description" content="NTUT MBA candidate in Taipei. Business × Operations × Data — interpretation, B2B research and SQL case studies.">
 <meta property="og:url" content="https://baronguyen67.github.io/">
-<meta property="og:image" content="https://baronguyen67.github.io/images/hero-graduation.webp">
+<meta property="og:image" content="https://baronguyen67.github.io/images/hero.jpg">
 <meta property="og:image:alt" content="Portrait of Nguyen Van Bao">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="css/style.css?v=20261024-turntable-mobile-v16">
-<link rel="preload" as="image" href="images/hero-graduation.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -312,6 +312,16 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
  .hero-cinema .cinema-tilt{width:min(86%,290px);filter:drop-shadow(0 16px 20px rgba(0,0,0,.48)) drop-shadow(3px 0 13px rgba(247,74,57,.23))}
 }
 </style>
+<style id="portrait-cutout-style">
+/* High-resolution original portrait: only alpha mask and layout, no facial filters. */
+.hero-cinema .cinema-stage{padding:0 0 25px;min-height:0;overflow:visible}
+.hero-cinema .cinema-tilt{width:min(122%,730px);aspect-ratio:530/343;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35)) drop-shadow(5px 0 18px rgba(243,71,53,.22));}
+.hero-card.hero-cinema .cinema-tilt .portrait-cutout,.hero-card.hero-cinema:hover .cinema-tilt .portrait-cutout{position:static;width:100%;height:100%;aspect-ratio:530/343;filter:none!important;mask:none!important;-webkit-mask:none!important;overflow:visible;}
+.hero-cinema .cinema-halo{width:135%;height:115%;background:radial-gradient(ellipse at 60% 36%,rgba(255,85,54,.33),rgba(153,25,76,.18) 47%,transparent 73%);}
+.hero-cinema .cinema-photo-note{bottom:0}
+@media(min-width:768px) and (max-width:1050px){.hero-cinema .cinema-tilt{width:min(115%,440px)}}
+@media(max-width:767px){.hero-cinema .cinema-stage{padding-bottom:24px}.hero-cinema .cinema-tilt{width:min(100%,520px);aspect-ratio:530/343;transform:none!important;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4)) drop-shadow(3px 0 14px rgba(243,71,53,.2));}}
+</style>
 </head>
 
 <body>
@@ -383,26 +393,24 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
         </h1>
         <p class="cinema-name-note"><span lang="zh-Hant">阮文寶</span><i></i> MBA CANDIDATE</p>
       </div>
-      <div class="hero-stage cinema-stage" aria-label="Graduation photograph">
+      <div class="hero-stage cinema-stage" aria-label="Personal portrait">
         <div class="cinema-halo" aria-hidden="true"></div>
         <div class="hero-tilt cinema-tilt" id="heroTilt">
-          <svg class="hero-img cinema-cutout" viewBox="130 132 290 478" role="img" aria-label="Nguyen Van Bao in graduation attire holding flowers" xmlns="http://www.w3.org/2000/svg">
+          <svg class="hero-img cinema-cutout portrait-cutout" viewBox="110 17 530 343" role="img" aria-label="Portrait of Nguyen Van Bao wearing glasses and a black leather jacket" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <clipPath id="graduation-subject" clipPathUnits="userSpaceOnUse">
-                <path d="M244 185 C239 181 235 174 235 165 C235 156 241 151 249 147 L255 145 Q260 143 265 144 L270 142 Q277 143 283 149 C290 155 293 165 292 174 Q294 177 296 180 L297 187 Q296 191 294 194 Q293 199 290 203 Q287 208 282 210 L280 213 L285 212 302 220 316 231 325 246 332 260 337 278 341 303 342 329 340 343 347 347 352 352 354 361 350 369 344 373 338 373 332 369 327 363 326 354 325 350 324 373 318 383 307 381 300 380 298 398 294 420 287 442 282 462 278 486 274 497 267 501 264 520 260 541 253 556 246 568 239 573 234 573 230 582 223 591 214 597 204 601 198 600 195 597 196 591 201 581 207 574 212 565 209 554 210 545 217 532 218 528 207 524 199 517 190 510 184 499 180 490 168 481 172 459 177 434 183 411 191 380 197 352 201 320 185 317 174 313 165 308 160 306 156 303 157 298 160 292 169 287 179 285 187 271 198 253 206 238 213 220 217 207 225 204 237 202 249 202 Q248 196 245 192 Q241 190 241 187 Z"/>
-                <path d="M157 304 L161 302 160 309 155 320 153 333 151 333 153 319 Z M163 306 L166 307 168 323 167 334 165 334 165 322 Z M143 317 L151 321 160 326 171 329 179 333 178 360 175 380 170 403 166 424 159 419 148 407 142 391 140 365 139 342 140 325 Z"/>
-                <path d="M334 370 L337 370 328 384 323 402 319 418 316 418 319 401 324 383 Z M343 371 L346 371 350 380 354 396 356 414 353 414 351 397 347 382 Z M300 398 L312 400 323 405 334 406 342 410 352 411 363 415 375 416 379 427 381 446 377 463 374 486 368 511 363 535 359 560 349 568 335 565 323 553 313 534 303 513 294 489 284 465 278 442 284 431 288 414 Z"/>
-              </clipPath>
+              <linearGradient id="portrait-bottom-fade" gradientUnits="userSpaceOnUse" x1="0" y1="326" x2="0" y2="360"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+              <filter id="portrait-edge-soften" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".35"/></filter>
+              <mask id="portrait-subject-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="640" height="360" style="mask-type:luminance">
+                <g filter="url(#portrait-edge-soften)">
+                  <path d="M118 360 C132 332 146 307 163 287 C180 272 204 261 223 251 C236 237 248 221 267 210 C281 200 291 192 308 191 L330 194 C321 191 317 182 316 173 C314 164 316 151 320 143 Q325 135 333 143 C332 131 335 117 338 104 Q342 84 354 66 L352 61 Q363 55 375 50 L368 50 Q386 42 402 38 L398 34 Q417 33 433 32 L432 29 Q447 29 459 32 Q468 31 477 36 Q490 40 500 49 L504 52 Q516 60 521 72 L518 70 Q524 83 524 98 Q525 113 519 132 Q515 147 504 162 L509 165 L509 173 L504 176 Q512 177 518 186 C531 199 545 213 559 229 C574 245 584 260 588 271 L598 270 Q604 271 607 278 L624 332 Q633 332 640 338 L640 360 Z" fill="url(#portrait-bottom-fade)"/>
+                  <path d="M461 259 Q464 253 466 250 Q469 250 471 257 L480 270 Q486 278 489 282 Q494 285 494 279 L492 271 Q508 276 515 266 L529 271 Q538 278 541 288 L538 304 Q526 294 511 287 Q493 285 479 272 Z" fill="black"/>
+                </g>
+              </mask>
             </defs>
-            <g clip-path="url(#graduation-subject)">
-              <image href="images/hero-graduation.webp" x="0" y="0" width="480" height="640"/>
-              <foreignObject x="130" y="132" width="290" height="478" aria-hidden="true">
-                <div xmlns="http://www.w3.org/1999/xhtml" class="cinema-reflection"></div>
-              </foreignObject>
-            </g>
+            <image href="images/hero.jpg" x="0" y="0" width="640" height="360" mask="url(#portrait-subject-mask)"/>
           </svg>
         </div>
-        <span class="cinema-photo-note">FIG. 01 <i></i> CLASS OF 2026</span>
+        <span class="cinema-photo-note">FIG. 01 <i></i> BARO</span>
       </div>
       <div class="cinema-statement">
         <span class="cinema-cross" aria-hidden="true">✳</span>
