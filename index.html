@@ -864,5 +864,102 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
   });
 })();
 </script>
+<style id="cinematic-pointer-trail">
+/* Decorative overlay only: never intercept links, mouse input or existing motion. */
+#baro-light-trail{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none;user-select:none;}
+@media (prefers-reduced-motion:reduce),(hover:none),(pointer:coarse),print{#baro-light-trail{display:none!important}}
+</style>
+<script id="cinematic-pointer-trail-script">
+(function(){
+  'use strict';
+  try {
+    var media=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    if(!window.requestAnimationFrame||!window.PointerEvent)return;
+    var canvas=document.createElement('canvas');
+    canvas.id='baro-light-trail';
+    canvas.setAttribute('aria-hidden','true');
+    canvas.setAttribute('role','presentation');
+    var ctx=canvas.getContext('2d',{alpha:true});
+    if(!ctx)return;
+    var points=[],frame=0,viewW=0,viewH=0,dpr=1,active=false;
+    var lifetime=340,maxPoints=44;
+    function clear(){ctx.clearRect(0,0,viewW,viewH);}
+    function reset(){
+      points.length=0;
+      if(frame){cancelAnimationFrame(frame);frame=0;}
+      clear();
+    }
+    function resize(){
+      viewW=window.innerWidth;viewH=window.innerHeight;
+      dpr=Math.min(window.devicePixelRatio||1,1.5);
+      canvas.width=Math.max(1,Math.round(viewW*dpr));
+      canvas.height=Math.max(1,Math.round(viewH*dpr));
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      reset();
+    }
+    function sync(){
+      active=media.matches;
+      if(active){if(!canvas.isConnected)document.body.appendChild(canvas);resize();}
+      else{reset();canvas.remove();}
+    }
+    function render(now){
+      frame=0;clear();
+      while(points.length&&now-points[0].t>=lifetime)points.shift();
+      if(!points.length||!active||document.hidden)return;
+      ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.globalCompositeOperation='lighter';
+      // A warm coral core gradually shifts through rose to violet in the fading tail.
+      for(var i=1;i<points.length;i++){
+        var a=points[i-1],b=points[i];
+        if(b.t-a.t>95)continue;
+        var freshness=Math.max(0,1-(now-b.t)/lifetime);
+        var alpha=freshness*freshness;
+        var hue=(325+52*freshness)%360;
+        var dx=b.x-a.x,dy=b.y-a.y;
+        if(dx*dx+dy*dy<.16)continue;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle='hsla('+hue+',100%,57%,'+(alpha*.055)+')';
+        ctx.lineWidth=10+7*freshness;ctx.stroke();
+        ctx.strokeStyle='hsla('+hue+',100%,62%,'+(alpha*.17)+')';
+        ctx.lineWidth=4+3*freshness;ctx.stroke();
+        ctx.strokeStyle='hsla('+hue+',100%,83%,'+(alpha*.72)+')';
+        ctx.lineWidth=.7+1.7*freshness;ctx.stroke();
+      }
+      var p=points[points.length-1],f=Math.max(0,1-(now-p.t)/lifetime);
+      if(f>0){
+        var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,16);
+        g.addColorStop(0,'rgba(255,231,211,'+(.68*f*f)+')');
+        g.addColorStop(.17,'rgba(255,133,89,'+(.34*f*f)+')');
+        g.addColorStop(.48,'rgba(255,64,118,'+(.12*f*f)+')');
+        g.addColorStop(1,'rgba(255,40,120,0)');
+        ctx.fillStyle=g;ctx.fillRect(p.x-16,p.y-16,32,32);
+      }
+      ctx.globalCompositeOperation='source-over';
+      if(points.length)frame=requestAnimationFrame(render);
+    }
+    function move(e){
+      if(!active||e.pointerType!=='mouse'||document.hidden)return;
+      var now=performance.now(),last=points[points.length-1];
+      if(last&&now-last.t>95)points.length=0;
+      else if(last&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<1.5)return;
+      points.push({x:e.clientX,y:e.clientY,t:now});
+      if(points.length>maxPoints)points.splice(0,points.length-maxPoints);
+      if(!frame)frame=requestAnimationFrame(render);
+    }
+    window.addEventListener('pointermove',move,{passive:true});
+    window.addEventListener('resize',function(){if(active)resize();},{passive:true});
+    window.addEventListener('blur',reset);
+    document.addEventListener('visibilitychange',function(){if(document.hidden)reset();});
+    if(media.addEventListener)media.addEventListener('change',sync);
+    else if(media.addListener)media.addListener(sync);
+    sync();
+  } catch(error) {
+    // An optional decorative effect must not affect the portfolio.
+    var overlay=document.getElementById('baro-light-trail');
+    if(overlay)overlay.remove();
+    console.warn('Pointer light trail unavailable:',error);
+  }
+})();
+</script>
 </body>
 </html>
