@@ -322,6 +322,17 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
 @media(min-width:768px) and (max-width:1050px){.hero-cinema .cinema-tilt{width:min(115%,440px)}}
 @media(max-width:767px){.hero-cinema .cinema-stage{padding-bottom:24px}.hero-cinema .cinema-tilt{width:min(100%,520px);aspect-ratio:530/343;transform:none!important;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4)) drop-shadow(3px 0 14px rgba(243,71,53,.2));}}
 </style>
+<style id="portrait-solid-fix">
+/* Geometry-only clip: no luminance mask, no color-dependent transparency. */
+.hero-card.hero-cinema .cinema-tilt .portrait-cutout,
+.hero-card.hero-cinema:hover .cinema-tilt .portrait-cutout{
+ opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
+ mask:none!important;-webkit-mask:none!important;
+}
+.hero-card.hero-cinema .portrait-cutout image{opacity:1!important;filter:none!important;mix-blend-mode:normal!important;}
+.hero-cinema .cinema-halo{pointer-events:none;z-index:-1}
+.hero-cinema .cinema-tilt{z-index:1;opacity:1;mix-blend-mode:normal;}
+</style>
 </head>
 
 <body>
@@ -398,16 +409,13 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
         <div class="hero-tilt cinema-tilt" id="heroTilt">
           <svg class="hero-img cinema-cutout portrait-cutout" viewBox="110 17 530 343" role="img" aria-label="Portrait of Nguyen Van Bao wearing glasses and a black leather jacket" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="portrait-bottom-fade" gradientUnits="userSpaceOnUse" x1="0" y1="326" x2="0" y2="360"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
-              <filter id="portrait-edge-soften" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".35"/></filter>
-              <mask id="portrait-subject-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="640" height="360" style="mask-type:luminance">
-                <g filter="url(#portrait-edge-soften)">
-                  <path d="M118 360 C132 332 146 307 163 287 C180 272 204 261 223 251 C236 237 248 221 267 210 C281 200 291 192 308 191 L330 194 C321 191 317 182 316 173 C314 164 316 151 320 143 Q325 135 333 143 C332 131 335 117 338 104 Q342 84 354 66 L352 61 Q363 55 375 50 L368 50 Q386 42 402 38 L398 34 Q417 33 433 32 L432 29 Q447 29 459 32 Q468 31 477 36 Q490 40 500 49 L504 52 Q516 60 521 72 L518 70 Q524 83 524 98 Q525 113 519 132 Q515 147 504 162 L509 165 L509 173 L504 176 Q512 177 518 186 C531 199 545 213 559 229 C574 245 584 260 588 271 L598 270 Q604 271 607 278 L624 332 Q633 332 640 338 L640 360 Z" fill="url(#portrait-bottom-fade)"/>
-                  <path d="M461 259 Q464 253 466 250 Q469 250 471 257 L480 270 Q486 278 489 282 Q494 285 494 279 L492 271 Q508 276 515 266 L529 271 Q538 278 541 288 L538 304 Q526 294 511 287 Q493 285 479 272 Z" fill="black"/>
-                </g>
-              </mask>
+              <clipPath id="portrait-solid-clip" clipPathUnits="userSpaceOnUse">
+                <path clip-rule="evenodd" fill-rule="evenodd" d="M118 360 C132 332 146 307 163 287 C180 272 204 261 223 251 C236 237 248 221 267 210 C281 200 291 192 308 191 L330 194 C321 191 317 182 316 173 C314 164 316 151 320 143 Q325 135 333 143 C332 131 335 117 338 104 Q342 84 354 66 L352 61 Q363 55 375 50 L368 50 Q386 42 402 38 L398 34 Q417 33 433 32 L432 29 Q447 29 459 32 Q468 31 477 36 Q490 40 500 49 L504 52 Q516 60 521 72 L518 70 Q524 83 524 98 Q525 113 519 132 Q515 147 504 162 L509 165 L509 173 L504 176 Q512 177 518 186 C531 199 545 213 559 229 C574 245 584 260 588 271 L598 270 Q604 271 607 278 L624 332 Q633 332 640 338 L640 360 Z M461 259 Q464 253 466 250 Q469 250 471 257 L480 270 Q486 278 489 282 Q494 285 494 279 L492 271 Q508 276 515 266 L529 271 Q538 278 541 288 L538 304 Q526 294 511 287 Q493 285 479 272 Z"/>
+              </clipPath>
             </defs>
-            <image href="images/hero.jpg" x="0" y="0" width="640" height="360" mask="url(#portrait-subject-mask)"/>
+            <g clip-path="url(#portrait-solid-clip)">
+              <image href="images/hero.jpg" x="0" y="0" width="640" height="360" opacity="1"/>
+            </g>
           </svg>
         </div>
         <span class="cinema-photo-note">FIG. 01 <i></i> BARO</span>
