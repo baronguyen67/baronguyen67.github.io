@@ -317,6 +317,24 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
  .js.scroll-motion .bars .bar i::after{transform:none!important;transition:none!important}
 }
 </style>
+<style id="about-editorial-portrait">
+/* About only: original portrait, editorial collage and existing content. */
+#about .about-grid--portrait{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(28px,5vw,78px);align-items:center}
+#about .about-portrait{position:relative;margin:0;min-width:0;isolation:isolate}
+#about .about-portrait-art{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;min-height:0;aspect-ratio:1/1.12;background:radial-gradient(ellipse at 54% 66%,rgba(164,43,57,.35),transparent 65%),radial-gradient(ellipse at 10% 80%,rgba(104,24,91,.20),transparent 67%);border-radius:24px 24px 4px 4px}
+#about .about-portrait-rays{position:absolute;inset:6% 4% 0;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from -72deg at 56% 67%,rgba(255,157,130,.25) 0deg 3deg,transparent 3deg 14deg);mask-image:radial-gradient(ellipse at 56% 67%,transparent 0 25%,#000 32%,transparent 67%);opacity:.55}
+#about .about-portrait-art img{display:block;width:94%;height:auto;max-height:100%;object-fit:contain;object-position:bottom center;position:relative;filter:drop-shadow(-2px 0 0 rgba(255,185,158,.48)) drop-shadow(3px 0 0 rgba(255,111,91,.48)) drop-shadow(0 0 20px rgba(191,49,73,.24));transition:translate .6s var(--ease);transform-origin:bottom center}
+@media(hover:hover) and (pointer:fine){#about .about-portrait:hover img{translate:0 -5px}}
+#about .about-portrait-index{position:absolute;z-index:1;top:5%;left:5%;font-size:10px;letter-spacing:.14em;color:var(--film-soft,#ffb4a0);font-weight:600}
+#about .about-portrait figcaption{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,164,145,.27);padding:12px 2px 0;font-size:10px;letter-spacing:.12em;font-weight:600;color:var(--mute)}
+#about .about-grid--portrait .about-copy{align-self:center;min-width:0}
+#about .about-grid--portrait .mods{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#about .about-grid--portrait .mod{min-height:160px;margin-top:0}
+#about .about-grid--portrait .mod strong{font-size:clamp(21px,2.5vw,37px)}
+@media(max-width:900px){#about .about-grid--portrait{grid-template-columns:minmax(0,1fr);gap:28px}#about .about-portrait{width:min(100%,450px);justify-self:center}#about .about-grid--portrait .mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){#about .about-portrait figcaption{font-size:9px;letter-spacing:.07em}#about .about-grid--portrait .mod{min-height:140px}}
+@media(prefers-reduced-motion:reduce){#about .about-portrait-art img{transition:none;translate:none!important}}
+</style>
 </head>
 
 <body>
@@ -421,7 +439,15 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
       <span class="ln"><span class="ln-i"><em class="serif">meets</em> data.</span></span>
     </h2>
 
-    <div class="about-grid">
+    <div class="about-grid about-grid--portrait">
+      <figure class="about-portrait rv">
+        <div class="about-portrait-art">
+          <div class="about-portrait-rays" aria-hidden="true"></div>
+          <span class="about-portrait-index" aria-hidden="true">✳ &nbsp; THE JOURNEY</span>
+          <img src="images/about-graduation-sticker.svg" alt="Baro in his graduation gown with Vietnam and Taiwan stoles" width="800" height="955" loading="lazy" decoding="async">
+        </div>
+        <figcaption><span>PROVIDENCE UNIVERSITY</span><span>CLASS OF 2026</span></figcaption>
+      </figure>
       <div class="about-copy">
         <p class="lead rv">I'm <b>Bao (Baro)</b>, a native Vietnamese speaker and NTUT MBA candidate. I studied International Business Administration at Providence University, interpreted between Chinese, Vietnamese and English at academic programs and workshops, researched Vietnamese B2B prospects for a Taiwan–Vietnam logistics company, and built SQL projects on e-commerce and customer behavior.</p>
         <p class="rv">The MBA is where I'm broadening into operations, digital transformation and decision-making, while keeping language accuracy and careful documentation at the center of how I work.</p>
