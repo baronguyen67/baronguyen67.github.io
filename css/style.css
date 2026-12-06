@@ -1490,3 +1490,83 @@ button.cred-card{cursor:pointer}
     transition:none!important;
   }
 }
+/* =========================================
+   HERO UPDATE — FULL GRADUATION PHOTO
+   ========================================= */
+
+.hero-card {
+  background: #1a1a19;
+}
+
+/* Desktop & Tablet */
+.hero-card .hero-img {
+  position: absolute;
+  inset: 0 0 0 auto;
+
+  width: 46%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: right center;
+
+  transform: none !important;
+
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Keep the original black-and-white effect */
+.hero-card:hover .hero-img {
+  filter: grayscale(0) contrast(1.02) brightness(.96);
+  transform: none !important;
+}
+
+/* Preserve text readability */
+.hero-card .hero-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, .65) 0%,
+    rgba(10, 10, 10, .25) 40%,
+    transparent 58%
+  );
+}
+
+/* Mobile — display the complete photo */
+@media (max-width: 767px) {
+
+  .hero-card .hero-img {
+    position: relative;
+    inset: auto;
+
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+
+    object-fit: contain;
+    object-position: center;
+
+    flex-shrink: 0;
+    z-index: 0;
+    order: 1;
+
+    margin-top: 16px;
+    border-radius: 16px;
+
+    transform: none !important;
+  }
+
+  .hero-card .hero-top {
+    order: 0;
+    min-height: 0;
+  }
+
+  .hero-card .hero-bottom {
+    order: 2;
+    margin-top: 24px;
+  }
+
+  .hero-card .hero-shade {
+    display: none;
+  }
+}
