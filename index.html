@@ -39,6 +39,101 @@
   "sameAs": ["https://github.com/baronguyen67", "https://www.instagram.com/baoba.o2003"]
 }
 </script>
+<style id="hero-immersive-style">
+/* Hero only: editorial portrait, real CSS 3D depth and responsive layout. */
+.hero-card.hero-immersive{
+  --hero-blue:#94b4ff;--hero-cream:#f5f1e9;--rx:0deg;--ry:0deg;--mx:50%;--my:50%;
+  position:relative;isolation:isolate;overflow:hidden;display:grid;
+  grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);
+  grid-template-rows:auto minmax(0,1fr);column-gap:clamp(20px,4vw,72px);row-gap:18px;
+  min-height:max(650px,calc(100svh - var(--gut)*1.6 - 12px));
+  padding:clamp(94px,8vw,126px) clamp(28px,4.4vw,84px) clamp(32px,4vw,68px);
+  color:var(--hero-cream);background:#171a21;
+}
+.hero-immersive .hero-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse at 82% 36%,rgba(65,100,181,.38),transparent 43%),
+ radial-gradient(ellipse at 10% 92%,rgba(48,62,94,.35),transparent 58%),
+ linear-gradient(128deg,#111218 0%,#1c202a 58%,#172338 100%);}
+.hero-immersive .hero-atmosphere:after{content:"";position:absolute;inset:0;opacity:.14;background-image:linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent 15%,#000);}
+.hero-card.hero-immersive .hero-top{grid-column:1/-1;grid-row:1;min-height:0;order:0;z-index:3;}
+.hero-immersive .chips{gap:7px;flex-wrap:wrap}
+.hero-immersive .chips .chip{display:inline-flex;background:rgba(12,15,22,.64);color:var(--hero-cream);border:1px solid rgba(255,255,255,.14);font-size:10px;letter-spacing:.045em;padding:8px 12px;backdrop-filter:blur(12px);}
+.hero-immersive .chip--status .live{color:#9fdfbd}
+.hero-card.hero-immersive .hero-bottom{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;align-self:center;justify-content:center;gap:0;width:100%;min-width:0;margin:0;order:0;z-index:2;}
+.hero-immersive .hero-edition{display:flex;align-items:center;gap:10px;color:#c5d0e8;font-size:10px;font-weight:600;letter-spacing:.17em;white-space:nowrap;margin-bottom:clamp(18px,2.2vw,32px);}
+.hero-edition-dot{width:8px;height:8px;border-radius:50%;background:#a6c3ff;box-shadow:0 0 18px #7ba6ff;flex:none}
+.hero-edition-line{width:32px;height:1px;background:rgba(186,207,255,.5)}
+.hero-card.hero-immersive .hero-title{width:100%;max-width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-items:start;font-size:clamp(64px,8.05vw,150px);font-weight:800;line-height:.83;letter-spacing:-.075em;text-transform:none;margin:0;}
+.hero-immersive .hero-title .ln{width:auto;max-width:100%;overflow:visible;padding:0 0 .13em;margin:0;white-space:nowrap;}
+.hero-immersive .hero-title .ln-i{display:block;}
+.hero-immersive .hero-title .hero-name-accent{font-family:var(--serif);font-weight:400;font-style:italic;font-size:1.15em;letter-spacing:-.045em;line-height:.85;color:#c6d8ff;text-shadow:0 12px 50px rgba(66,117,242,.25);}
+.hero-name-period{color:#8dadff}
+.hero-introline{display:flex;gap:15px;align-items:center;font-size:clamp(14px,1.2vw,18px);line-height:1.45;color:#e4e8f1;margin-top:clamp(16px,2.2vw,35px);}
+.hero-cn{font-size:clamp(20px,2vw,30px);font-weight:500;white-space:nowrap;letter-spacing:.09em}
+.hero-divider{height:37px;width:1px;background:rgba(255,255,255,.25);flex:none}
+.hero-secondary{color:#b4bfd2;font-size:.82em}
+.hero-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:clamp(22px,2.8vw,42px);}
+.hero-explore,.hero-scroll{display:inline-flex;align-items:center;gap:13px;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;}
+.hero-explore{background:#e7edff;color:#19233b;padding:13px 18px;border-radius:100px;transition:background .25s,transform .25s;}
+.hero-explore:hover{background:#fff;transform:translateY(-3px);}
+.hero-explore span{font-size:18px;line-height:1}
+.hero-scroll{color:#d5deef;}
+.hero-scroll span{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;border:1px solid rgba(255,255,255,.25);font-size:18px;transition:transform .25s;}
+.hero-scroll:hover span{transform:translateY(4px)}
+.hero-stage{position:relative;grid-column:2;grid-row:2;align-self:center;justify-self:center;display:grid;place-items:center;width:100%;min-width:0;padding:24px 26px 38px;perspective:1100px;isolation:isolate;}
+.hero-orbit{position:absolute;z-index:-1;pointer-events:none;width:100%;height:76%;border:1px solid rgba(159,190,255,.23);border-radius:50%;transform:rotate(-24deg);}
+.hero-orbit-b{width:113%;height:56%;transform:rotate(35deg);border-style:dashed;opacity:.75}
+.hero-stage-index,.hero-stage-footer{position:absolute;color:#b5c4df;font-size:9px;font-weight:600;letter-spacing:.16em;white-space:nowrap;}
+.hero-stage-index{top:0;right:1%;}
+.hero-stage-footer{bottom:0;left:5%;right:5%;display:flex;align-items:center;gap:10px}
+.hero-stage-footer i{height:1px;flex:1;background:linear-gradient(90deg,#b4c8ef,transparent,#b4c8ef)}
+.hero-tilt{position:relative;width:min(100%,clamp(280px,44svh,480px));aspect-ratio:3/4;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .45s cubic-bezier(.2,.8,.2,1);will-change:transform;}
+.hero-photo-card{position:relative;width:100%;height:100%;margin:0;border:1px solid rgba(201,220,255,.55);border-radius:23px;overflow:hidden;background:#2d3543;box-shadow:0 32px 75px rgba(0,0,0,.48),0 0 0 7px rgba(166,190,255,.065);transform:translateZ(20px);}
+.hero-card.hero-immersive .hero-photo-card .hero-img{position:static;display:block;inset:auto;width:100%;height:100%;aspect-ratio:3/4;object-fit:contain;object-position:center;mask-image:none;-webkit-mask-image:none;transform:none!important;z-index:auto;margin:0;border-radius:inherit;filter:saturate(.9) contrast(1.02);transition:filter .5s;}
+.hero-card.hero-immersive:hover .hero-photo-card .hero-img{filter:saturate(1.1) contrast(1.02)}
+.hero-photo-reflection{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(220,234,255,.21),transparent 48%);opacity:0;transition:opacity .35s;}
+.hero-stage:hover .hero-photo-reflection{opacity:1}
+.hero-photo-label{position:absolute;left:-27px;bottom:24px;display:grid;gap:4px;padding:13px 17px;min-width:155px;background:rgba(17,24,39,.88);border:1px solid rgba(191,210,255,.45);border-radius:13px;color:#d1ddf5;box-shadow:0 14px 36px #0c122760;backdrop-filter:blur(14px);transform:translateZ(66px);font-size:8px;font-weight:600;letter-spacing:.12em;pointer-events:none}
+.hero-photo-label strong{color:#fff;font-size:23px;font-family:var(--serif);font-style:italic;letter-spacing:0;font-weight:400;line-height:1}
+.hero-photo-mark{position:absolute;right:-17px;top:-13px;border:1px solid rgba(255,255,255,.35);width:49px;height:49px;border-radius:50%;display:grid;place-items:center;color:#1c2949;background:#c4d6ff;font-size:29px;line-height:1;transform:translateZ(80px);box-shadow:0 8px 24px rgba(0,0,0,.24);pointer-events:none;}
+@keyframes hero-editorial-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.hero-immersive .hero-edition,.hero-immersive .hero-introline,.hero-immersive .hero-actions,.hero-immersive .hero-stage{animation:hero-editorial-enter .75s both var(--ease)}
+.hero-immersive .hero-stage{animation-delay:.12s}
+.hero-immersive .hero-introline{animation-delay:.25s}
+.hero-immersive .hero-actions{animation-delay:.35s}
+@media (min-width:768px) and (max-width:1000px){
+ .hero-card.hero-immersive{column-gap:15px;padding-inline:30px;min-height:640px;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}
+ .hero-card.hero-immersive .hero-title{font-size:clamp(53px,8.2vw,82px)}
+ .hero-stage{padding-inline:17px}
+ .hero-tilt{width:min(100%,340px)}
+}
+@media(max-width:767px){
+ .hero-card.hero-immersive{display:flex;flex-direction:column;gap:0;min-height:0;padding:78px 20px 30px;border-radius:27px;}
+ .hero-card.hero-immersive .hero-top{order:0;width:100%;min-height:0;margin:0 0 27px}
+ .hero-immersive .chips{gap:5px}
+ .hero-immersive .chips .chip{font-size:9px;padding:6px 9px;letter-spacing:0}
+ .hero-immersive .chips .chip:nth-child(2){display:none}
+ .hero-card.hero-immersive .hero-bottom{order:1;align-self:stretch;width:100%;margin:0 0 22px;}
+ .hero-immersive .hero-edition{font-size:9px;margin-bottom:17px;gap:8px}
+ .hero-card.hero-immersive .hero-title{font-size:clamp(48px,13vw,92px)}
+ .hero-immersive .hero-title .ln{width:auto;max-width:100%;padding-bottom:.1em}
+ .hero-introline{gap:10px;margin-top:12px;font-size:13px}
+ .hero-cn{font-size:21px}
+ .hero-actions{gap:13px;margin-top:18px}
+ .hero-explore,.hero-scroll{font-size:12px;gap:8px}
+ .hero-explore{padding:10px 13px}
+ .hero-stage{order:2;width:100%;padding:24px 24px 35px;align-self:center;}
+ .hero-tilt{width:min(100%,355px);transform:none!important;will-change:auto}
+ .hero-photo-card{transform:none;border-radius:18px}
+ .hero-photo-label{left:-12px;bottom:12px;padding:10px 12px;min-width:0;transform:none}
+ .hero-photo-label strong{font-size:20px}
+ .hero-photo-mark{width:39px;height:39px;font-size:23px;right:-10px;top:-10px;transform:none}
+ .hero-stage-index{right:6px}
+ .hero-orbit-b{width:105%}
+}
+@media(max-width:360px){.hero-card.hero-immersive{padding-inline:16px}.hero-card.hero-immersive .hero-title{font-size:46px}.hero-actions{gap:9px}.hero-scroll{font-size:11px}.hero-stage{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){.hero-immersive *{animation:none!important;transition:none!important}.hero-tilt{transform:none!important}.hero-immersive .ln-i{transform:none!important}}
+</style>
 </head>
 
 <body>
@@ -89,11 +184,8 @@
 
 <!-- HERO -->
 <section class="hero" id="top" aria-label="Introduction">
-  <div class="hero-card">
-    <img class="hero-img" src="images/hero-graduation.webp" width="480" height="640" fetchpriority="high" decoding="async"
-         alt="Nguyen Van Bao in graduation attire holding flowers">
-    <div class="hero-shade" aria-hidden="true"></div>
-
+  <div class="hero-card hero-immersive" id="heroImmersive">
+    <div class="hero-atmosphere" aria-hidden="true"></div>
     <div class="hero-top">
       <ul class="chips" aria-label="At a glance">
         <li class="chip chip--status"><span class="live" aria-hidden="true"></span>Currently in Taipei <span class="clock" id="clock" aria-hidden="true"></span></li>
@@ -102,16 +194,32 @@
         <li class="chip">Vietnamese · <span lang="zh-Hant">中文</span> · English</li>
       </ul>
     </div>
-
     <div class="hero-bottom">
+      <div class="hero-edition"><span class="hero-edition-dot"></span> BARO / PORTFOLIO <span class="hero-edition-line"></span> 2026</div>
       <h1 class="hero-title">
-        <span class="hero-alias" aria-hidden="true">BARO</span>
         <span class="ln"><span class="ln-i">Nguyen</span></span>
-        <span class="ln"><span class="ln-i">Van Bao</span></span>
-        <span class="sr">— Baro, 阮文寶</span>
+        <span class="ln hero-name-accent"><span class="ln-i">Van Bao<span class="hero-name-period">.</span></span></span>
+        <span class="sr"> — Baro, 阮文寶</span>
       </h1>
-
-      
+      <div class="hero-introline"><span lang="zh-Hant" class="hero-cn">阮文寶</span><span class="hero-divider" aria-hidden="true"></span><span>Business, culture &amp; data.<br><span class="hero-secondary">MBA candidate · Taipei Tech</span></span></div>
+      <div class="hero-actions">
+        <a class="hero-explore" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+        <a class="hero-scroll" href="#about"><span aria-hidden="true">↓</span> Discover more</a>
+      </div>
+    </div>
+    <div class="hero-stage" aria-label="Graduation photograph">
+      <div class="hero-orbit hero-orbit-a" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-b" aria-hidden="true"></div>
+      <span class="hero-stage-index" aria-hidden="true">FIG. 01 / 26</span>
+      <div class="hero-tilt" id="heroTilt">
+        <figure class="hero-photo-card">
+          <img class="hero-img" src="images/hero-graduation.webp" width="480" height="640" fetchpriority="high" decoding="async" alt="Nguyen Van Bao in graduation attire holding flowers">
+          <span class="hero-photo-reflection" aria-hidden="true"></span>
+        </figure>
+        <div class="hero-photo-label" aria-hidden="true"><span>01 — THE JOURNEY</span><strong>Class of 2026</strong><span>PROVIDENCE UNIVERSITY</span></div>
+        <div class="hero-photo-mark" aria-hidden="true">✳</div>
+      </div>
+      <span class="hero-stage-footer" aria-hidden="true"><span>VIETNAM</span><i></i><span>TAIWAN</span></span>
     </div>
   </div>
 </section>
@@ -559,5 +667,24 @@
 </dialog>
 
 <script src="js/main.js?v=20261024-turntable-mobile-v16" defer></script>
+<script>
+(function(){
+  const stage=document.querySelector('#heroImmersive .hero-stage');
+  const tilt=document.getElementById('heroTilt');
+  if(!stage||!tilt||!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches)return;
+  stage.addEventListener('pointermove',function(e){
+    const r=stage.getBoundingClientRect();
+    const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+    const y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+    tilt.style.setProperty('--ry',((x-.5)*15).toFixed(2)+'deg');
+    tilt.style.setProperty('--rx',((.5-y)*13).toFixed(2)+'deg');
+    tilt.style.setProperty('--mx',(x*100)+'%');
+    tilt.style.setProperty('--my',(y*100)+'%');
+  },{passive:true});
+  stage.addEventListener('pointerleave',function(){
+    tilt.style.setProperty('--rx','0deg');tilt.style.setProperty('--ry','0deg');
+  });
+})();
+</script>
 </body>
 </html>
