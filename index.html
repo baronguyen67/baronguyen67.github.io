@@ -333,6 +333,63 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
 .hero-cinema .cinema-halo{pointer-events:none;z-index:-1}
 .hero-cinema .cinema-tilt{z-index:1;opacity:1;mix-blend-mode:normal;}
 </style>
+<style id="portrait-composition-v2">
+/* Final poster composition: face remains unfiltered; only the silhouette and lower hem blend. */
+.hero-card.hero-cinema{
+ gap:clamp(12px,2vh,22px);
+ padding-inline:clamp(24px,4.5vw,82px);
+}
+.hero-cinema .cinema-main{
+ grid-template-columns:minmax(0,1fr) minmax(0,1.48fr) minmax(0,.95fr);
+ gap:clamp(18px,2.2vw,40px);
+ align-items:center;
+}
+.hero-card.hero-cinema .hero-bottom{align-self:center}
+.hero-card.hero-cinema .hero-title{
+ font-size:clamp(47px,5.15vw,100px);
+ line-height:.94;
+ letter-spacing:-.06em;
+}
+.hero-cinema .cinema-name-note{margin-top:17px}
+.hero-cinema .cinema-stage{width:100%;height:100%;min-height:0;padding:20px 0 28px;align-content:center;overflow:visible}
+.hero-cinema .cinema-tilt{
+ width:100%;max-width:690px;aspect-ratio:530/343;justify-self:center;
+ filter:drop-shadow(0 12px 19px rgba(0,0,0,.33)) drop-shadow(0 0 10px rgba(255,101,75,.28));
+}
+.hero-card.hero-cinema .cinema-tilt .portrait-cutout,
+.hero-card.hero-cinema:hover .cinema-tilt .portrait-cutout{
+ width:100%;height:100%;opacity:1!important;filter:none!important;
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)!important;
+ mask-mode:alpha!important;
+}
+.hero-cinema .cinema-halo{
+ width:122%;height:118%;background:radial-gradient(ellipse at 60% 40%,rgba(255,94,66,.26),rgba(156,33,72,.13) 48%,transparent 74%);
+}
+.hero-cinema .cinema-statement{align-self:center;max-width:320px;justify-self:start}
+.hero-cinema .cinema-headline{font-size:clamp(24px,2.65vw,48px);line-height:1.1;letter-spacing:-.04em}
+.hero-cinema .cinema-cross{margin-bottom:13px}
+.hero-cinema .cinema-copy{max-width:265px;margin-top:15px;font-size:clamp(13px,1vw,16px)}
+.hero-cinema .cinema-cta{margin-top:20px}
+.hero-cinema .cinema-photo-note{bottom:4px;opacity:.85}
+@media(min-width:768px) and (max-width:1050px){
+ .hero-card.hero-cinema{padding-inline:25px}
+ .hero-cinema .cinema-main{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.92fr);gap:15px}
+ .hero-card.hero-cinema .hero-title{font-size:clamp(36px,4.7vw,56px)}
+ .hero-cinema .cinema-headline{font-size:clamp(22px,2.65vw,31px)}
+ .hero-cinema .cinema-copy{font-size:12px}
+}
+@media(max-width:767px){
+ .hero-card.hero-cinema{padding-inline:20px;gap:22px}
+ .hero-cinema .cinema-main{grid-template-columns:minmax(0,1fr);gap:14px}
+ .hero-card.hero-cinema .hero-title{font-size:clamp(48px,12.6vw,82px)}
+ .hero-cinema .cinema-stage{height:auto;padding:4px 0 23px}
+ .hero-cinema .cinema-tilt{width:min(100%,520px);transform:none!important}
+ .hero-cinema .cinema-statement{max-width:100%;width:100%}
+ .hero-cinema .cinema-headline{font-size:clamp(30px,7.5vw,43px)}
+ .hero-cinema .cinema-copy{max-width:350px}
+}
+</style>
 </head>
 
 <body>
@@ -410,7 +467,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
           <svg class="hero-img cinema-cutout portrait-cutout" viewBox="110 17 530 343" role="img" aria-label="Portrait of Nguyen Van Bao wearing glasses and a black leather jacket" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <clipPath id="portrait-solid-clip" clipPathUnits="userSpaceOnUse">
-                <path clip-rule="evenodd" fill-rule="evenodd" d="M118 360 C132 332 146 307 163 287 C180 272 204 261 223 251 C236 237 248 221 267 210 C281 200 291 192 308 191 L330 194 C321 191 317 182 316 173 C314 164 316 151 320 143 Q325 135 333 143 C332 131 335 117 338 104 Q342 84 354 66 L352 61 Q363 55 375 50 L368 50 Q386 42 402 38 L398 34 Q417 33 433 32 L432 29 Q447 29 459 32 Q468 31 477 36 Q490 40 500 49 L504 52 Q516 60 521 72 L518 70 Q524 83 524 98 Q525 113 519 132 Q515 147 504 162 L509 165 L509 173 L504 176 Q512 177 518 186 C531 199 545 213 559 229 C574 245 584 260 588 271 L598 270 Q604 271 607 278 L624 332 Q633 332 640 338 L640 360 Z M461 259 Q464 253 466 250 Q469 250 471 257 L480 270 Q486 278 489 282 Q494 285 494 279 L492 271 Q508 276 515 266 L529 271 Q538 278 541 288 L538 304 Q526 294 511 287 Q493 285 479 272 Z"/>
+                <path clip-rule="evenodd" fill-rule="evenodd" d="M118 360 C132 332 146 307 163 287 C180 272 204 261 223 251 C236 237 248 221 267 210 C281 200 291 192 308 191 L330 194 C321 191 317 182 316 173 C314 164 316 151 320 143 Q325 135 333 143 C332 131 335 117 338 104 Q342 84 354 66 Q364 55 379 49 Q392 40 408 36 Q425 31 442 32 Q457 31 475 39 Q491 43 504 57 Q516 70 521 84 Q526 100 522 116 Q520 139 504 162 L509 165 L509 173 L504 176 Q512 177 518 186 C531 199 545 213 559 229 C574 245 584 260 588 271 L598 270 Q604 271 607 278 L624 332 Q633 332 640 338 L640 360 Z M458 260 Q461 254 462 250 Q464 247 466 251 L470 260 Q472 265 476 269 L479 274 Q474 272 469 269 Q463 267 458 264 Z M486 261 Q490 263 497 266 Q507 270 515 268 Q528 269 536 275 Q541 280 539 284 Q534 286 528 290 Q520 293 510 290 Q499 285 493 281 L491 276 Q488 270 486 261 Z"/>
               </clipPath>
             </defs>
             <g clip-path="url(#portrait-solid-clip)">
