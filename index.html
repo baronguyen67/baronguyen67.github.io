@@ -368,6 +368,16 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
 #ask .team-case-link{display:inline-block;justify-self:start;color:var(--film-soft,#ffb4a0);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;line-height:1.5}
 #ask .team-case-link:focus-visible{outline:2px solid var(--film-soft,#ffb4a0);outline-offset:4px}
 </style>
+<style id="travel-operations-workflow">
+#travel-operations .xp-meta{color:#dfcbd4;font-size:clamp(12px,1vw,14px);line-height:1.55;letter-spacing:.035em}
+#travel-operations .xp-txt>p:not(.xp-n):not(.xp-meta){font-size:clamp(16px,1.2vw,18px);line-height:1.6;max-width:49ch}
+#travel-operations .xp-vis--workflow{min-width:0;padding:clamp(20px,3vw,40px);border-radius:var(--r-xl);background:radial-gradient(ellipse at 95% 0%,rgba(223,69,56,.22),transparent 65%),linear-gradient(140deg,#31182a,#1a111e);border:1px solid var(--film-border);box-shadow:var(--film-shadow)}
+#travel-operations .xp-vis--workflow h4{font-size:clamp(20px,2vw,28px);color:var(--ink);font-weight:700;letter-spacing:-.025em;margin:0 0 20px;line-height:1.2}
+#travel-operations .travel-flow{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+#travel-operations .travel-flow li{display:flex;align-items:center;gap:16px;min-width:0;padding:12px 14px;border:1px solid rgba(255,183,164,.16);border-radius:12px;background:rgba(20,14,23,.47);font-size:clamp(17px,1.6vw,23px);line-height:1.25;font-weight:600;color:var(--ink)}
+#travel-operations .travel-step{flex:0 0 32px;font-size:12px;font-weight:700;color:var(--film-soft,#ffb4a0);letter-spacing:.08em}
+@media(max-width:767px){#travel-operations .xp-vis--workflow{padding:20px}#travel-operations .travel-flow li{padding:12px}}
+</style>
 </head>
 
 <body>
@@ -621,14 +631,34 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     </h2>
     <p class="sub rv">Travel operations, B2B research, interpretation and academic support. <a class="ulink" href="resume.pdf" target="_blank" rel="noopener">Full resume (PDF) ↗</a></p>
 
-    <!-- 01 -->
+    <!-- 01 · Travel operations -->
+    <article class="xp xp--flip xp--travel rv" id="travel-operations">
+      <div class="xp-txt">
+        <p class="xp-n">01</p>
+        <h3>Travel Operations Assistant</h3>
+        <p class="xp-meta">UniTop Travel (<span lang="zh-Hant">中鼎旅行社股份有限公司</span>) · Taipei · Part-time · Nov 2026 — Present</p>
+        <p>Process airline ticket transactions, verify billing documents and maintain booking records. Support daily travel operations and administrative coordination.</p>
+        <ul class="tags"><li>Transaction accuracy</li><li>Documentation</li><li>Operational support</li></ul>
+      </div>
+      <div class="xp-vis xp-vis--workflow">
+        <h4>Day-to-day workflow</h4>
+        <ol class="travel-flow" aria-label="Typical travel operations tasks">
+          <li><span class="travel-step">01</span><span>Booking</span></li>
+          <li><span class="travel-step">02</span><span>Verification</span></li>
+          <li><span class="travel-step">03</span><span>Billing</span></li>
+          <li><span class="travel-step">04</span><span>Record keeping</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- 02 -->
     <article class="xp rv">
       <div class="xp-vis xp-vis--type" aria-hidden="true">
         <span class="xp-big"><span data-count>20</span><i>+</i></span>
         <span class="xp-cap">B2B prospects researched<br>in the first two months</span>
       </div>
       <div class="xp-txt">
-        <p class="xp-n">01</p>
+        <p class="xp-n">02</p>
         <h3>Business Development <em class="serif">&amp;</em> Telesales Intern</h3>
         <p class="xp-meta">Du Bang Customs Clearance Logistics · Taichung · 2025 — 2026</p>
         <p>Researched 20+ Vietnamese B2B prospects within the first two months and built a structured prospect database to support Taiwan–Vietnam logistics services. Assisted with client outreach and follow-up communications.</p>
@@ -636,10 +666,10 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
       </div>
     </article>
 
-    <!-- 02 -->
+    <!-- 03 -->
     <article class="xp xp--flip rv">
       <div class="xp-txt">
-        <p class="xp-n">02</p>
+        <p class="xp-n">03</p>
         <h3>Chinese–Vietnamese Interpreter</h3>
         <p class="xp-meta">Taiwan Ministry of Education Programs · Providence University · Part-time · 2022 — 2026</p>
         <p>Provided Chinese–Vietnamese interpretation and administrative support for international student delegations of 10–20 participants, assisting with procedures, cultural orientation and documentation.</p>
@@ -666,14 +696,14 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
       </div>
     </article>
 
-    <!-- 03 -->
+    <!-- 04 -->
     <article class="xp rv">
       <div class="xp-vis xp-vis--single">
         <figure class="ph ph--wide par-wrap clip"><img data-par src="images/teaching-assistant.jpg" alt="Baro supporting a lecture as teaching and event assistant" loading="lazy" decoding="async"><figcaption>Teaching &amp; Program Support</figcaption></figure>
         <div class="stamp" aria-hidden="true"><b data-count>30+</b><span>events supported</span></div>
       </div>
       <div class="xp-txt">
-        <p class="xp-n">03</p>
+        <p class="xp-n">04</p>
         <h3>Teaching <em class="serif">&amp;</em> Event Assistant</h3>
         <p class="xp-meta">Providence University · Part-time · 2022 — 2026</p>
         <p>Provided language support and interpretation during lectures and workshops. Separately, assisted with event logistics, guest check-ins, attendance records and technical setup across 30+ academic events.</p>
@@ -681,20 +711,6 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
       </div>
     </article>
 
-    <!-- 04 · Travel operations -->
-    <article class="xp xp--flip rv">
-      <div class="xp-txt">
-        <p class="xp-n">04</p>
-        <h3>Travel Operations Assistant</h3>
-        <p class="xp-meta">UniTop Travel (<span lang="zh-Hant">中鼎旅行社股份有限公司</span>) · Taipei · Part-time · From Nov 2026</p>
-        <p>Processed airline ticket transactions, billing documentation and booking records. Supported daily travel operations, transaction verification and administrative coordination.</p>
-        <ul class="tags"><li>Travel operations</li><li>Billing documentation</li><li>Booking records</li><li>Administrative coordination</li></ul>
-      </div>
-      <div class="xp-vis xp-vis--type" aria-hidden="true">
-        <span class="xp-big">OPS</span>
-        <span class="xp-cap">Travel operations<br>and transaction support</span>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -1015,9 +1031,9 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     }
     function move(e){
       if(!active||e.pointerType!=='mouse'||document.hidden)return;
-      var protectedArea=document.getElementById('ask');
-      if(protectedArea){
-        var rect=protectedArea.getBoundingClientRect();
+      var protectedAreas=document.querySelectorAll('#ask, #experience .xp-txt');
+      for(var j=0;j<protectedAreas.length;j++){
+        var rect=protectedAreas[j].getBoundingClientRect();
         if(e.clientX>=rect.left-20&&e.clientX<=rect.right+20&&e.clientY>=rect.top-20&&e.clientY<=rect.bottom+20){reset();return;}
       }
       var now=performance.now(),last=points[points.length-1];
