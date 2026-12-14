@@ -359,6 +359,15 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
 #about .about-grid--portrait .mod-n{font-size:12px}
 @media(max-width:767px){#about #about-h{font-size:clamp(35px,9vw,68px)}#about .about-grid--portrait .mod{min-height:140px;padding:16px}#about .about-grid--portrait .mod strong{font-size:clamp(17px,4.4vw,25px)}}
 </style>
+<style id="team-strengths-readability">
+#ask .team-strengths-title{margin:0;font-size:clamp(22px,2.35vw,34px);line-height:1.2;letter-spacing:-.035em;color:var(--ink);font-weight:700}
+#ask .ask-res{gap:14px;margin:0;padding:0;list-style:none}
+#ask .ask-res li{padding:clamp(16px,2vw,25px);align-content:start;gap:8px}
+#ask .ask-res b{font-size:clamp(19px,1.7vw,25px);line-height:1.25}
+#ask .ask-res span{font-size:clamp(16px,1.2vw,18px);color:#e4d5dc;line-height:1.55}
+#ask .team-case-link{display:inline-block;justify-self:start;color:var(--film-soft,#ffb4a0);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;line-height:1.5}
+#ask .team-case-link:focus-visible{outline:2px solid var(--film-soft,#ffb4a0);outline-offset:4px}
+</style>
 </head>
 
 <body>
@@ -474,7 +483,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
       </figure>
       <div class="about-copy">
         <p class="lead rv">I'm <b>Bao (Baro)</b>, an MBA candidate at Taipei Tech building a career in <strong>B2B business development between Vietnam and Taiwan</strong>, with a focus on cross-border e-commerce.</p>
-        <p class="rv">I researched <strong>20+ B2B prospects</strong> within two months at a Taiwan–Vietnam logistics company. I provided Vietnamese–Mandarin interpretation at academic programs and workshops, alongside event coordination and administrative support. I work in Vietnamese (native), Mandarin (TOCFL B2) and English (TOEIC 825), and have completed two <a class="ulink" href="#projects">SQL case studies ↗</a> on e-commerce and customer behavior.</p>
+        <p class="rv">I researched <strong>20+ B2B prospects</strong> within two months at a Taiwan–Vietnam logistics company. I provided Vietnamese–Mandarin interpretation at academic programs and workshops and supported operations at 30+ academic events. I work in Vietnamese (native), Mandarin (TOCFL B2) and English (TOEIC 825), and have completed two <a class="ulink" href="#projects">SQL case studies ↗</a> on e-commerce and customer behavior.</p>
         <p class="about-scholarship rv"><strong>First-year MBA scholarship</strong><br>Awarded full tuition coverage and a monthly stipend.</p>
       </div>
 
@@ -486,20 +495,16 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
       </ol>
     </div>
 
-    <!-- search-bar storytelling -->
-    <div class="ask rv" id="ask">
-      <div class="ask-bar">
-        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-        <p class="ask-q"><span id="askText">What can Bao bring to a team?</span><i class="caret" aria-hidden="true"></i></p>
-        <button class="ask-go" type="button" id="askGo">Search</button>
-      </div>
+    <!-- Team strengths -->
+    <section class="ask rv" id="ask" aria-labelledby="team-strengths-h">
+      <h3 id="team-strengths-h" class="team-strengths-title">What can Bao bring to a team?</h3>
       <ul class="ask-res" id="askRes">
-        <li><b>Cross-cultural communication</b><span>Chinese–Vietnamese–English interpretation for student delegations, lectures and workshops.</span></li>
-        <li><b>Business thinking</b><span>Vietnamese B2B prospect research and a structured prospect database for Taiwan–Vietnam logistics.</span></li>
-        <li><b>Academic event coordination</b><span>Supported event logistics, guest check-ins, attendance records and technical setup across 30+ academic events.</span></li>
-        <li><b>Data curiosity</b><span>Two completed SQL Server case studies on e-commerce and customer behavior.</span></li>
+        <li><b>B2B market research</b><span>Researched 20+ Vietnamese B2B prospects in two months and built a structured prospect database for a Taiwan–Vietnam logistics company.</span></li>
+        <li><b>Multilingual communication</b><span>Vietnamese (native), Mandarin (TOCFL B2) and English (TOEIC 825). Vietnamese–Mandarin interpretation and cross-cultural support at academic programs and workshops.</span></li>
+        <li><b>SQL data analysis</b><span>Two completed SQL Server case studies on e-commerce and customer behavior. One finding: repeat customers accounted for 13.2% of buyers but 28.7% of revenue.</span><a class="team-case-link" href="#projects">View case studies ↗</a></li>
+        <li><b>Event operations support</b><span>Supported operations at 30+ academic events, including guest check-ins, attendance records, logistics and technical setup.</span></li>
       </ul>
-    </div>
+    </section>
   </div>
 </section>
 
@@ -953,7 +958,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     var ctx=canvas.getContext('2d',{alpha:true});
     if(!ctx)return;
     var points=[],frame=0,viewW=0,viewH=0,dpr=1,active=false;
-    var lifetime=340,maxPoints=44;
+    var lifetime=200,maxPoints=26;
     function clear(){ctx.clearRect(0,0,viewW,viewH);}
     function reset(){
       points.length=0;
@@ -989,19 +994,19 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
         var dx=b.x-a.x,dy=b.y-a.y;
         if(dx*dx+dy*dy<.16)continue;
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-        ctx.strokeStyle='hsla('+hue+',100%,57%,'+(alpha*.055)+')';
+        ctx.strokeStyle='hsla('+hue+',100%,57%,'+(alpha*.032)+')';
         ctx.lineWidth=10+7*freshness;ctx.stroke();
-        ctx.strokeStyle='hsla('+hue+',100%,62%,'+(alpha*.17)+')';
+        ctx.strokeStyle='hsla('+hue+',100%,62%,'+(alpha*.10)+')';
         ctx.lineWidth=4+3*freshness;ctx.stroke();
-        ctx.strokeStyle='hsla('+hue+',100%,83%,'+(alpha*.72)+')';
+        ctx.strokeStyle='hsla('+hue+',100%,83%,'+(alpha*.45)+')';
         ctx.lineWidth=.7+1.7*freshness;ctx.stroke();
       }
       var p=points[points.length-1],f=Math.max(0,1-(now-p.t)/lifetime);
       if(f>0){
         var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,16);
-        g.addColorStop(0,'rgba(255,231,211,'+(.68*f*f)+')');
-        g.addColorStop(.17,'rgba(255,133,89,'+(.34*f*f)+')');
-        g.addColorStop(.48,'rgba(255,64,118,'+(.12*f*f)+')');
+        g.addColorStop(0,'rgba(255,231,211,'+(.40*f*f)+')');
+        g.addColorStop(.17,'rgba(255,133,89,'+(.20*f*f)+')');
+        g.addColorStop(.48,'rgba(255,64,118,'+(.07*f*f)+')');
         g.addColorStop(1,'rgba(255,40,120,0)');
         ctx.fillStyle=g;ctx.fillRect(p.x-16,p.y-16,32,32);
       }
@@ -1010,6 +1015,11 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     }
     function move(e){
       if(!active||e.pointerType!=='mouse'||document.hidden)return;
+      var protectedArea=document.getElementById('ask');
+      if(protectedArea){
+        var rect=protectedArea.getBoundingClientRect();
+        if(e.clientX>=rect.left-20&&e.clientX<=rect.right+20&&e.clientY>=rect.top-20&&e.clientY<=rect.bottom+20){reset();return;}
+      }
       var now=performance.now(),last=points[points.length-1];
       if(last&&now-last.t>95)points.length=0;
       else if(last&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<1.5)return;
@@ -1020,6 +1030,7 @@ body{background:#100d14;color:var(--ink);background-image:radial-gradient(ellips
     window.addEventListener('pointermove',move,{passive:true});
     window.addEventListener('resize',function(){if(active)resize();},{passive:true});
     window.addEventListener('blur',reset);
+    window.addEventListener('scroll',reset,{passive:true});
     document.addEventListener('visibilitychange',function(){if(document.hidden)reset();});
     if(media.addEventListener)media.addEventListener('change',sync);
     else if(media.addListener)media.addListener(sync);
